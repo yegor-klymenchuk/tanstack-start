@@ -12,11 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as DemoRouteImport } from './routes/demo'
 import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PostsIndexRouteImport } from './routes/posts/index'
 import { Route as DemoIndexRouteImport } from './routes/demo/index'
+import { Route as PostsPostIdRouteImport } from './routes/posts/$postId'
 import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-query'
 import { Route as ApiUserRouteImport } from './routes/api/user'
-import { Route as AuthUsersServerRouteImport } from './routes/_auth/users-server'
-import { Route as AuthUsersClientRouteImport } from './routes/_auth/users-client'
 import { Route as AuthProfileRouteImport } from './routes/_auth/profile'
 import { Route as AuthUsersServerIndexRouteImport } from './routes/_auth/users-server.index'
 import { Route as AuthUsersClientIndexRouteImport } from './routes/_auth/users-client.index'
@@ -52,10 +52,20 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PostsIndexRoute = PostsIndexRouteImport.update({
+  id: '/posts/',
+  path: '/posts/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DemoIndexRoute = DemoIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => DemoRoute,
+} as any)
+const PostsPostIdRoute = PostsPostIdRouteImport.update({
+  id: '/posts/$postId',
+  path: '/posts/$postId',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const DemoTanstackQueryRoute = DemoTanstackQueryRouteImport.update({
   id: '/tanstack-query',
@@ -67,30 +77,20 @@ const ApiUserRoute = ApiUserRouteImport.update({
   path: '/api/user',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthUsersServerRoute = AuthUsersServerRouteImport.update({
-  id: '/users-server',
-  path: '/users-server',
-  getParentRoute: () => AuthRoute,
-} as any)
-const AuthUsersClientRoute = AuthUsersClientRouteImport.update({
-  id: '/users-client',
-  path: '/users-client',
-  getParentRoute: () => AuthRoute,
-} as any)
 const AuthProfileRoute = AuthProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
   getParentRoute: () => AuthRoute,
 } as any)
 const AuthUsersServerIndexRoute = AuthUsersServerIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AuthUsersServerRoute,
+  id: '/users-server/',
+  path: '/users-server/',
+  getParentRoute: () => AuthRoute,
 } as any)
 const AuthUsersClientIndexRoute = AuthUsersClientIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AuthUsersClientRoute,
+  id: '/users-client/',
+  path: '/users-client/',
+  getParentRoute: () => AuthRoute,
 } as any)
 const DemoStartStreamingRoute = DemoStartStreamingRouteImport.update({
   id: '/start/streaming',
@@ -133,14 +133,14 @@ const ApiUserIdRoute = ApiUserIdRouteImport.update({
   getParentRoute: () => ApiUserRoute,
 } as any)
 const AuthUsersServerIdRoute = AuthUsersServerIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AuthUsersServerRoute,
+  id: '/users-server/$id',
+  path: '/users-server/$id',
+  getParentRoute: () => AuthRoute,
 } as any)
 const AuthUsersClientIdRoute = AuthUsersClientIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AuthUsersClientRoute,
+  id: '/users-client/$id',
+  path: '/users-client/$id',
+  getParentRoute: () => AuthRoute,
 } as any)
 const DemoStartSsrIndexRoute = DemoStartSsrIndexRouteImport.update({
   id: '/start/ssr/',
@@ -182,11 +182,11 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/demo': typeof DemoRouteWithChildren
   '/profile': typeof AuthProfileRoute
-  '/users-client': typeof AuthUsersClientRouteWithChildren
-  '/users-server': typeof AuthUsersServerRouteWithChildren
   '/api/user': typeof ApiUserRouteWithChildren
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/posts/$postId': typeof PostsPostIdRoute
   '/demo/': typeof DemoIndexRoute
+  '/posts': typeof PostsIndexRoute
   '/users-client/$id': typeof AuthUsersClientIdRoute
   '/users-server/$id': typeof AuthUsersServerIdRoute
   '/api/user/$id': typeof ApiUserIdRoute
@@ -197,8 +197,8 @@ export interface FileRoutesByFullPath {
   '/demo/start/api-request': typeof DemoStartApiRequestRoute
   '/demo/start/server-funcs': typeof DemoStartServerFuncsRoute
   '/demo/start/streaming': typeof DemoStartStreamingRoute
-  '/users-client/': typeof AuthUsersClientIndexRoute
-  '/users-server/': typeof AuthUsersServerIndexRoute
+  '/users-client': typeof AuthUsersClientIndexRoute
+  '/users-server': typeof AuthUsersServerIndexRoute
   '/demo/start/ssr/data-only': typeof DemoStartSsrDataOnlyRoute
   '/demo/start/ssr/full-ssr': typeof DemoStartSsrFullSsrRoute
   '/demo/start/ssr/spa-mode': typeof DemoStartSsrSpaModeRoute
@@ -212,7 +212,9 @@ export interface FileRoutesByTo {
   '/profile': typeof AuthProfileRoute
   '/api/user': typeof ApiUserRouteWithChildren
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/posts/$postId': typeof PostsPostIdRoute
   '/demo': typeof DemoIndexRoute
+  '/posts': typeof PostsIndexRoute
   '/users-client/$id': typeof AuthUsersClientIdRoute
   '/users-server/$id': typeof AuthUsersServerIdRoute
   '/api/user/$id': typeof ApiUserIdRoute
@@ -238,11 +240,11 @@ export interface FileRoutesById {
   '/_auth': typeof AuthRouteWithChildren
   '/demo': typeof DemoRouteWithChildren
   '/_auth/profile': typeof AuthProfileRoute
-  '/_auth/users-client': typeof AuthUsersClientRouteWithChildren
-  '/_auth/users-server': typeof AuthUsersServerRouteWithChildren
   '/api/user': typeof ApiUserRouteWithChildren
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
+  '/posts/$postId': typeof PostsPostIdRoute
   '/demo/': typeof DemoIndexRoute
+  '/posts/': typeof PostsIndexRoute
   '/_auth/users-client/$id': typeof AuthUsersClientIdRoute
   '/_auth/users-server/$id': typeof AuthUsersServerIdRoute
   '/api/user/$id': typeof ApiUserIdRoute
@@ -269,11 +271,11 @@ export interface FileRouteTypes {
     | '/'
     | '/demo'
     | '/profile'
-    | '/users-client'
-    | '/users-server'
     | '/api/user'
     | '/demo/tanstack-query'
+    | '/posts/$postId'
     | '/demo/'
+    | '/posts'
     | '/users-client/$id'
     | '/users-server/$id'
     | '/api/user/$id'
@@ -284,8 +286,8 @@ export interface FileRouteTypes {
     | '/demo/start/api-request'
     | '/demo/start/server-funcs'
     | '/demo/start/streaming'
-    | '/users-client/'
-    | '/users-server/'
+    | '/users-client'
+    | '/users-server'
     | '/demo/start/ssr/data-only'
     | '/demo/start/ssr/full-ssr'
     | '/demo/start/ssr/spa-mode'
@@ -299,7 +301,9 @@ export interface FileRouteTypes {
     | '/profile'
     | '/api/user'
     | '/demo/tanstack-query'
+    | '/posts/$postId'
     | '/demo'
+    | '/posts'
     | '/users-client/$id'
     | '/users-server/$id'
     | '/api/user/$id'
@@ -324,11 +328,11 @@ export interface FileRouteTypes {
     | '/_auth'
     | '/demo'
     | '/_auth/profile'
-    | '/_auth/users-client'
-    | '/_auth/users-server'
     | '/api/user'
     | '/demo/tanstack-query'
+    | '/posts/$postId'
     | '/demo/'
+    | '/posts/'
     | '/_auth/users-client/$id'
     | '/_auth/users-server/$id'
     | '/api/user/$id'
@@ -355,6 +359,8 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRouteWithChildren
   DemoRoute: typeof DemoRouteWithChildren
   ApiUserRoute: typeof ApiUserRouteWithChildren
+  PostsPostIdRoute: typeof PostsPostIdRoute
+  PostsIndexRoute: typeof PostsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -380,12 +386,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/posts/': {
+      id: '/posts/'
+      path: '/posts'
+      fullPath: '/posts'
+      preLoaderRoute: typeof PostsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/demo/': {
       id: '/demo/'
       path: '/'
       fullPath: '/demo/'
       preLoaderRoute: typeof DemoIndexRouteImport
       parentRoute: typeof DemoRoute
+    }
+    '/posts/$postId': {
+      id: '/posts/$postId'
+      path: '/posts/$postId'
+      fullPath: '/posts/$postId'
+      preLoaderRoute: typeof PostsPostIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/demo/tanstack-query': {
       id: '/demo/tanstack-query'
@@ -401,20 +421,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiUserRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_auth/users-server': {
-      id: '/_auth/users-server'
-      path: '/users-server'
-      fullPath: '/users-server'
-      preLoaderRoute: typeof AuthUsersServerRouteImport
-      parentRoute: typeof AuthRoute
-    }
-    '/_auth/users-client': {
-      id: '/_auth/users-client'
-      path: '/users-client'
-      fullPath: '/users-client'
-      preLoaderRoute: typeof AuthUsersClientRouteImport
-      parentRoute: typeof AuthRoute
-    }
     '/_auth/profile': {
       id: '/_auth/profile'
       path: '/profile'
@@ -424,17 +430,17 @@ declare module '@tanstack/react-router' {
     }
     '/_auth/users-server/': {
       id: '/_auth/users-server/'
-      path: '/'
-      fullPath: '/users-server/'
+      path: '/users-server'
+      fullPath: '/users-server'
       preLoaderRoute: typeof AuthUsersServerIndexRouteImport
-      parentRoute: typeof AuthUsersServerRoute
+      parentRoute: typeof AuthRoute
     }
     '/_auth/users-client/': {
       id: '/_auth/users-client/'
-      path: '/'
-      fullPath: '/users-client/'
+      path: '/users-client'
+      fullPath: '/users-client'
       preLoaderRoute: typeof AuthUsersClientIndexRouteImport
-      parentRoute: typeof AuthUsersClientRoute
+      parentRoute: typeof AuthRoute
     }
     '/demo/start/streaming': {
       id: '/demo/start/streaming'
@@ -494,17 +500,17 @@ declare module '@tanstack/react-router' {
     }
     '/_auth/users-server/$id': {
       id: '/_auth/users-server/$id'
-      path: '/$id'
+      path: '/users-server/$id'
       fullPath: '/users-server/$id'
       preLoaderRoute: typeof AuthUsersServerIdRouteImport
-      parentRoute: typeof AuthUsersServerRoute
+      parentRoute: typeof AuthRoute
     }
     '/_auth/users-client/$id': {
       id: '/_auth/users-client/$id'
-      path: '/$id'
+      path: '/users-client/$id'
       fullPath: '/users-client/$id'
       preLoaderRoute: typeof AuthUsersClientIdRouteImport
-      parentRoute: typeof AuthUsersClientRoute
+      parentRoute: typeof AuthRoute
     }
     '/demo/start/ssr/': {
       id: '/demo/start/ssr/'
@@ -558,44 +564,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface AuthUsersClientRouteChildren {
-  AuthUsersClientIdRoute: typeof AuthUsersClientIdRoute
-  AuthUsersClientIndexRoute: typeof AuthUsersClientIndexRoute
-}
-
-const AuthUsersClientRouteChildren: AuthUsersClientRouteChildren = {
-  AuthUsersClientIdRoute: AuthUsersClientIdRoute,
-  AuthUsersClientIndexRoute: AuthUsersClientIndexRoute,
-}
-
-const AuthUsersClientRouteWithChildren = AuthUsersClientRoute._addFileChildren(
-  AuthUsersClientRouteChildren,
-)
-
-interface AuthUsersServerRouteChildren {
-  AuthUsersServerIdRoute: typeof AuthUsersServerIdRoute
-  AuthUsersServerIndexRoute: typeof AuthUsersServerIndexRoute
-}
-
-const AuthUsersServerRouteChildren: AuthUsersServerRouteChildren = {
-  AuthUsersServerIdRoute: AuthUsersServerIdRoute,
-  AuthUsersServerIndexRoute: AuthUsersServerIndexRoute,
-}
-
-const AuthUsersServerRouteWithChildren = AuthUsersServerRoute._addFileChildren(
-  AuthUsersServerRouteChildren,
-)
-
 interface AuthRouteChildren {
   AuthProfileRoute: typeof AuthProfileRoute
-  AuthUsersClientRoute: typeof AuthUsersClientRouteWithChildren
-  AuthUsersServerRoute: typeof AuthUsersServerRouteWithChildren
+  AuthUsersClientIdRoute: typeof AuthUsersClientIdRoute
+  AuthUsersServerIdRoute: typeof AuthUsersServerIdRoute
+  AuthUsersClientIndexRoute: typeof AuthUsersClientIndexRoute
+  AuthUsersServerIndexRoute: typeof AuthUsersServerIndexRoute
 }
 
 const AuthRouteChildren: AuthRouteChildren = {
   AuthProfileRoute: AuthProfileRoute,
-  AuthUsersClientRoute: AuthUsersClientRouteWithChildren,
-  AuthUsersServerRoute: AuthUsersServerRouteWithChildren,
+  AuthUsersClientIdRoute: AuthUsersClientIdRoute,
+  AuthUsersServerIdRoute: AuthUsersServerIdRoute,
+  AuthUsersClientIndexRoute: AuthUsersClientIndexRoute,
+  AuthUsersServerIndexRoute: AuthUsersServerIndexRoute,
 }
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
@@ -665,6 +647,8 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRouteWithChildren,
   DemoRoute: DemoRouteWithChildren,
   ApiUserRoute: ApiUserRouteWithChildren,
+  PostsPostIdRoute: PostsPostIdRoute,
+  PostsIndexRoute: PostsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

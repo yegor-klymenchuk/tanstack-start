@@ -17,7 +17,6 @@ const CreateUserFormSchema = z.object({
   email: z.email('Invalid email address'),
 })
 
-
 const createUser = createServerFn({ method: 'POST' })
   .inputValidator(CreateUserFormSchema)
   .handler(async ({ data }) => {
@@ -61,6 +60,7 @@ function RouteComponent() {
     onSubmit: async ({ value }) => {
       await createUser({ data: value })
       router.invalidate()
+      form.reset()
     },
   })
 
@@ -73,7 +73,9 @@ function RouteComponent() {
       }}
     >
       <div className="w-full max-w-2xl p-8 rounded-xl backdrop-blur-md bg-black/50 shadow-xl border-8 border-black/10">
-        <h1 className="text-3xl font-bold mb-6 text-purple-400">Users Server</h1>
+        <h1 className="text-3xl font-bold mb-6 text-purple-400">
+          Users Server
+        </h1>
 
         {/* Create User Form */}
         <form
